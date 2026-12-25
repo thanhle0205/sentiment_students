@@ -1,33 +1,32 @@
-
 import numpy as np
 import torch
-from sklearn.utils.class_weight import compute_class_weight
 
 
-def get_class_weights(labels, num_classes, device):
-    """
-    Tính trọng số cho từng lớp dựa trên phân bố nhãn.
+def get_class_weights(
+    labels,
+    num_classes: int,
+    device: torch.device,
+    method: str = "power",
+    alpha: float = 0.5,
+    beta: float = 0.999,
+) -> torch.Tensor:
+    labels_np = np.asarray(labels, dtype=np.int64)
+    counts = np.bincount(labels_np, minlength=num_classes).astype(np.float64)
 
-    Args:
-        labels: Nhãn của tập train.
-        num_classes: Số lượng lớp.
-        device: CPU hoặc CUDA.
+    # Tránh chia cho 0 nếu một lớp chưa xuất hiện
+    counts = np.maximum(counts, 1.0)
+    total = counts.sum()
 
-    Returns:
-        Tensor chứa trọng số của từng lớp.
-    """
+    if method == "balanced":
+        weights = total / (num_classes * counts)
+    elif method == "power":
+        weights = (total / counts) ** alpha
+    elif method == "effective":
+        weights = (1.0 - beta) / (1.0 - np.power(beta, counts))
+    else:
+        raise ValueError(f"Unsupported method: {method}")
 
-    labels = np.asarray(labels)
-    classes = np.arange(num_classes)
+    # Chuẩn hóa để trung bình trọng số = 1.0 (giữ nguyên thang đo loss & learning rate)
+    weights = weights * (num_classes / weights.sum())
 
-    weights = compute_class_weight(
-        class_weight="balanced",
-        classes=classes,
-        y=labels
-    )
-
-    return torch.tensor(
-        weights,
-        dtype=torch.float32,
-        device=device
-    )
+    return torch.tensor(weights, dtype=torch.float32, device=device)

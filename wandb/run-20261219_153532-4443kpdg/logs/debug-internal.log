@@ -1,0 +1,17 @@
+{"time":"2026-12-19T15:35:32.621262141+07:00","level":"INFO","msg":"wandb-core"}
+{"time":"2026-12-19T15:35:32.621364093+07:00","level":"INFO","msg":"stream: starting","core version":"0.31.3"}
+{"time":"2026-12-19T15:35:32.622460557+07:00","level":"INFO","msg":"stream: created new stream","id":"4443kpdg"}
+{"time":"2026-12-19T15:35:32.622837953+07:00","level":"INFO","msg":"stream: started"}
+{"time":"2026-12-19T15:35:32.622889092+07:00","level":"INFO","msg":"writer: started","stream_id":"4443kpdg"}
+{"time":"2026-12-19T15:35:32.622919215+07:00","level":"INFO","msg":"sender: started"}
+{"time":"2026-12-19T15:35:32.622960071+07:00","level":"INFO","msg":"handler: started"}
+{"time":"2026-12-19T15:35:33.250304243+07:00","level":"INFO","msg":"filestream: sending request","total_files":1,"events_offset":0,"events_lines":1}
+{"time":"2026-12-19T15:35:33.835435285+07:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-12-19T15:35:42.430165628+07:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-12-19T15:35:42.432251284+07:00","level":"INFO","msg":"filestream: sending request","total_files":2,"console_offset":0,"console_lines":95,"uploaded_len":5,"complete":true,"exit_code":255}
+{"time":"2026-12-19T15:35:42.836763685+07:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-12-19T15:35:42.836949611+07:00","level":"INFO","msg":"stream: finishing up"}
+{"time":"2026-12-19T15:35:42.836972207+07:00","level":"INFO","msg":"handler: closed"}
+{"time":"2026-12-19T15:35:42.837019738+07:00","level":"INFO","msg":"sender: closed"}
+{"time":"2026-12-19T15:35:42.837035335+07:00","level":"INFO","msg":"stream: all finished"}
+{"time":"2026-12-19T15:35:44.837389756+07:00","level":"ERROR","msg":"stream: failed to shut down analytics","error":"shutdown errors: [failed to upload metrics: context deadline exceeded: retry-able request failure: Post \"https://api.forge.coreweave.com/sdk/otel/v1/metrics\": context deadline exceeded context deadline exceeded]"}

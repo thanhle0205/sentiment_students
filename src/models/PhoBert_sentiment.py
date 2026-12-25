@@ -16,9 +16,12 @@ class SentimentPhoBert(nn.Module):
         )
 
         self.dropout = nn.Dropout(dropout)
-
-        self.classifier = nn.Linear(768, num_classes)
-
+        self.classifier = nn.Sequential( 
+            nn.Linear(768, 256),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(256,num_classes)
+        )
     def forward(self, input_ids, attention_mask):
         outputs = self.phobert(
             input_ids=input_ids,

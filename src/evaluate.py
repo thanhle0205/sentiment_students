@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-def plot_macro_f1(val_f1_scores, train_f1_scores=None, save_path="/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/image/marco_f1"):
+def plot_line(val_f1_scores,type = "MACRO-F1", train_f1_scores=None, save_path="/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/image/marco_f1"):
     """
     Vẽ biểu đồ đường theo dõi Macro-F1 qua từng epoch.
     
@@ -46,9 +46,9 @@ def plot_macro_f1(val_f1_scores, train_f1_scores=None, save_path="/mnt/data/sude
     )
 
     # Định dạng trục và tiêu đề
-    plt.title("Diễn biến Macro-F1 qua từng Epoch", fontsize=13, fontweight="bold", pad=12)
+    plt.title(f"Diễn biến {type} qua từng Epoch", fontsize=13, fontweight="bold", pad=12)
     plt.xlabel("Epoch", fontsize=11)
-    plt.ylabel("Macro-F1 Score", fontsize=11)
+    plt.ylabel(f"{type} Score", fontsize=11)
     plt.xticks(epochs)  # Hiển thị đúng số nguyên từng epoch trên trục X
     all_scores = val_f1_scores + (train_f1_scores if train_f1_scores is not None else [])
     plt.ylim(max(0.0, min(all_scores) - 0.03), min(1.0, max(all_scores) + 0.04))

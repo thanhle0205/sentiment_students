@@ -1,0 +1,19 @@
+
+---- Epoch 1 / 5 ---
+Fetching 8 files: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [01:05<00:00,  8.15s/it]
+Download complete:                                                                                                                       |  0.00B            
+Reconstruction complete: |                                                                                                      |  0.00B /  0.00B            
+Training: 100%|[38;2;42;125;77m████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 705/705 [02:32<00:00,  4.62it/s][0m
+Traceback (most recent call last):
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/phobert.py", line 105, in <module>████████████████████████[0m| 705/705 [02:32<00:00,  4.95it/s][0m
+    f1_train_per_cls = f1_score(train_targets,train_preds,lables = LABELS, average=None,zero_division=0)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 196, in wrapper
+    params = func_sig.bind(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/inspect.py", line 3195, in bind
+    return self._bind(args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/inspect.py", line 3184, in _bind
+    raise TypeError(
+TypeError: got an unexpected keyword argument 'lables'
