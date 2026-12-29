@@ -19,7 +19,7 @@ from torch.utils.data import DataLoader
 from transformers import AutoTokenizer, AutoModel, get_linear_schedule_with_warmup
 import pandas as pd
 import wandb
-from src.evaluate import plot_line
+from src.evaluate import plot_line,  plot_lr_vs_macro_f1
 from checkpoints.save_checkpoint import save_checkpoint
 import gc
 DIR_BASE = Path(__file__).parent.resolve()
@@ -56,17 +56,23 @@ for lr in LEARNING_RATE:
     best_f1 = 0.0
     patience = 3
     early_stop = EarlyStopping(patience= patience, min_delta= 0.001)
+    total_steps = len(train_loader) * EPOCHS
+    warmup_steps = int(0.1 * total_steps)  # Warmup 10% tổng số steps
   
     list_f1_train = []
     list_f1_val = []
     train_loss = []
     val_loss = []
+    list_lr = []
 
     print(f"\n========== EXPERIMENT LR: {lr} ==========")
     model = SentimentPhoBert(num_classes = NUM_CLASSES,dropout= DROPOUT)
     total_steps = len(train_loader) * EPOCHS
     model.to(DEVICE)
     optimizer = AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+    scheduler = get_linear_schedule_with_warmup(
+    optimizer, num_warmup_steps=warmup_steps, num_training_steps=total_steps
+    )
     wandb.init(
             project = "sentiment_predict",
             name = f"Phobert_{SEED}_{lr}_{DROPOUT}_earlystop_weight_cls:0.5_power",
@@ -100,6 +106,7 @@ for lr in LEARNING_RATE:
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             optimizer.step()
+            scheduler.step()
         f1_train_per_cls = f1_score(train_targets,train_preds,labels = LABELS, average=None,zero_division=0)
         macro_f1_train = f1_train_per_cls.mean()
         f1_train_cls = f1_train_per_cls[TARGET_CLASS]
@@ -142,8 +149,9 @@ for lr in LEARNING_RATE:
                 epoch + 1,
                 avg_val_loss,
                 macro_f1_val,
-                str("checkpoints/Phobert/best_model.pt")
+                str("/mnt/data/sentiment_students/checkpoints/phobert.pt")
             )
+            torch.save(model.state_dict(),"/mnt/data/sentiment_students/checkpoints/weight_model/phobert.pt")
             print(f"Best Macro-F1 updated: {best_f1:.4f}")
         print(f"\nTrain Loss: {avg_train_loss:.4f} | Val Loss: {avg_val_loss:.4f} | Train Marco-F1: {macro_f1_train:.4f} | Val Macro-F1: {macro_f1_val:.4f}")
         print(f"\nTrain F1 class 1: {f1_train_cls} | Val F1 class 1: {f1_val_cls}")
@@ -151,6 +159,8 @@ for lr in LEARNING_RATE:
         list_f1_val.append(macro_f1_val)
         list_f1_train_cls.append(f1_train_cls)
         list_f1_val_cls.append(f1_val_cls)
+        current_lr = scheduler.get_last_lr()[0]
+        list_lr.append(current_lr)
         wandb.log({
         "epoch": epoch + 1,
         "train_loss": avg_train_loss,
@@ -158,7 +168,8 @@ for lr in LEARNING_RATE:
         "train_macro_f1": macro_f1_train,
         "val_macro_f1": macro_f1_val,
         "train_f1_cls_1": f1_train_cls,
-        "val_f1_cls_1": f1_val_cls
+        "val_f1_cls_1": f1_val_cls,
+        "lr": current_lr
         })  
         early_stop(macro_f1_val)
         if early_stop.early_stop:
@@ -176,11 +187,17 @@ for lr in LEARNING_RATE:
     f"F1_CLASS_{TARGET_CLASS}",
     list_f1_train_cls,
     f"/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/image/f1_cls{TARGET_CLASS}_{lr}.png"
-)
+    )
+    plot_lr_vs_macro_f1(
+    list_lr,
+    list_f1_val,
+    list_f1_train,
+    f"/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/image/lr_vs_f1_{lr}.png",
+    )
     wandb.finish()
     del model
     del optimizer
-
+    del scheduler
     gc.collect()
 
     if torch.cuda.is_available():

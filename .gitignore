@@ -4,7 +4,7 @@ __pycache__/
 *.pt
 *.pth
 .ipynb_checkpoints/
-.venv
+.env
 
 data/type_txt/
 data/test/
@@ -13,3 +13,6 @@ data/validation/
 data/processed
 src/models/pretrained/
 checkpoints/
+
+wandb/ 
+
