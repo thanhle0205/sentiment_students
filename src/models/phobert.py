@@ -67,7 +67,6 @@ for lr in LEARNING_RATE:
 
     print(f"\n========== EXPERIMENT LR: {lr} ==========")
     model = SentimentPhoBert(num_classes = NUM_CLASSES,dropout= DROPOUT)
-    total_steps = len(train_loader) * EPOCHS
     model.to(DEVICE)
     optimizer = AdamW(model.parameters(), lr=lr, weight_decay=0.01)
     scheduler = get_linear_schedule_with_warmup(
@@ -140,7 +139,6 @@ for lr in LEARNING_RATE:
 
         if macro_f1_val > best_f1:
             best_f1 = macro_f1_val
-            counter = 0
 
             # Lưu model tốt nhất
             save_checkpoint(

@@ -13,7 +13,7 @@ train,_,_ =load_data()
 # 1. Build vocab CHỈ từ tập train
 vocab = Vocab(min_freq=2)
 vocab.build_vocab(train["sentence"].tolist())
-print(f"Tổng số từ trong vocab: {len(vocab)}")
+
 
 
 # 2. Viết Dataset dùng vocab vừa tạo

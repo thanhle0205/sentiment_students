@@ -14,5 +14,5 @@ data/processed
 src/models/pretrained/
 checkpoints/
 
-wandb/ 
+wandb 
 

@@ -15,7 +15,7 @@ class SentimentBilstm(nn.Module):
         super().__init__()
 
         self.embedding = nn.Embedding(
-            num_embedding = vocab_size,
+            num_embeddings = vocab_size,
             embedding_dim = embedding_dim,
             padding_idx = padding_idx 
         )
